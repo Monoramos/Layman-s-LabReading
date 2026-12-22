@@ -18,4 +18,8 @@ resource "aws_ecs_express_gateway_service" "app" {
     aws_iam_role_policy_attachment.execution,
     aws_iam_role_policy_attachment.infrastructure,
   ]
+
+  lifecycle {
+    ignore_changes = [primary_container[0].image]
+  }
 }
