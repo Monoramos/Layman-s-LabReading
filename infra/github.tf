@@ -1,5 +1,5 @@
 locals {
-  github_repo = "Monoramos"
+  github_repo = "Monoramos@204038643/Layman-s-LabReading@1459103663"
 }
 
 resource "aws_iam_openid_connect_provider" "github" {
