@@ -2,6 +2,7 @@ import io
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from pypdf import PdfReader
+from redact import redact
 
 app = FastAPI()
 
@@ -31,4 +32,4 @@ async def extract(file: UploadFile = File(...)):
     text = extract_text(file.filename or "", data).strip()
     if not text:
         raise HTTPException(status_code=422, detail="No readable text found in this file")
-    return {"characters": len(text), "text": text}
+    return {"characters": len(text), "text": redact(text)}
